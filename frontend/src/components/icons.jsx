@@ -53,6 +53,28 @@ export const ChevronRightIcon = (p) => (
   </svg>
 )
 
+export const ChevronDownIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
+
+export const TrashIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 7h16" />
+    <path d="M10 11v6M14 11v6" />
+    <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+    <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+  </svg>
+)
+
+export const BagIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M6 8h12l1 12H5L6 8Z" />
+    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </svg>
+)
+
 export const StarIcon = (p) => (
   <svg {...base} fill="currentColor" stroke="none" {...p}>
     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z" />
