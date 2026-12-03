@@ -4,6 +4,7 @@ import Hero from './components/Hero.jsx'
 import Categories from './components/Categories.jsx'
 import NewArrivals from './components/NewArrivals.jsx'
 import WishlistPage from './pages/WishlistPage.jsx'
+import ProductDetailPage from './pages/ProductDetailPage.jsx'
 
 export default function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname)
@@ -25,6 +26,11 @@ export default function App() {
     return <WishlistPage onNavigate={navigate} />
   }
 
+  const productMatch = pathname.match(/^\/product\/([^/]+)\/?$/)
+  if (productMatch) {
+    return <ProductDetailPage productId={productMatch[1]} onNavigate={navigate} />
+  }
+
   return (
     <div className="min-h-screen">
       <div className="relative bg-navy">
@@ -32,7 +38,7 @@ export default function App() {
         <Hero />
       </div>
       <Categories />
-      <NewArrivals />
+      <NewArrivals onNavigate={navigate} />
     </div>
   )
 }
