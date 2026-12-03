@@ -1,11 +1,8 @@
 import { useState } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, HeartIcon, StarIcon } from './icons.jsx'
+import { formatCount } from '../utils/format.js'
 
 const formatRupiah = (n) => 'Rp. ' + n.toLocaleString('id-ID')
-
-// 500 -> "500", 1200 -> "1,2rb", 2000 -> "2rb"
-const formatSold = (n) =>
-  n < 1000 ? String(n) : (Math.floor(n / 100) / 10).toLocaleString('id-ID') + 'rb'
 
 const arrowBtn =
   'absolute top-1/2 -translate-y-1/2 p-2 text-neutral-900 opacity-0 transition group-hover:opacity-100 hover:scale-110'
@@ -93,7 +90,7 @@ export default function ProductCard({ id, name, category, price, originalPrice, 
             {sold != null && (
               <>
                 <span className="mx-0.5 text-navy/30">|</span>
-                <span className="text-navy/60">{formatSold(sold)} terjual</span>
+                <span className="text-navy/60">{formatCount(sold)} terjual</span>
               </>
             )}
           </p>

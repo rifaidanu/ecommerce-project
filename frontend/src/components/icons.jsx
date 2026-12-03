@@ -80,3 +80,20 @@ export const StarIcon = (p) => (
     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z" />
   </svg>
 )
+
+export const HomeIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3.5 10.5 12 3.5l8.5 7" />
+    <path d="M5.5 9v11h13V9" />
+    <path d="M10 20v-5.5h4V20" />
+  </svg>
+)
+
+export const TruckIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 6.5h11v10h-11z" />
+    <path d="M13.5 9.5h4l3 3.5v3.5h-7" />
+    <circle cx="6.5" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+)
