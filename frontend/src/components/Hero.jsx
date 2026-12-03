@@ -6,8 +6,6 @@ export default function Hero() {
         alt="Koleksi atasan pria dan wanita"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* Overlay navy agar teks terbaca & menyatu dengan warna brand */}
-      <div className="absolute inset-0 bg-linear-to-t from-navy via-navy/60 to-navy/50" />
 
       <div className="page-container relative flex h-full flex-col justify-end pb-9">
         <h1 className="font-serif text-4xl text-white md:text-[2.6rem]">OUR PRODUCT</h1>
