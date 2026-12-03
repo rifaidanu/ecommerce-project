@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import Categories from './components/Categories.jsx'
 import NewArrivals from './components/NewArrivals.jsx'
 
 export default function App() {
@@ -9,6 +10,7 @@ export default function App() {
         <Navbar />
         <Hero />
       </div>
+      <Categories />
       <NewArrivals />
     </div>
   )

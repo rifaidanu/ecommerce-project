@@ -52,3 +52,9 @@ export const ChevronRightIcon = (p) => (
     <path d="m9 5 7 7-7 7" />
   </svg>
 )
+
+export const StarIcon = (p) => (
+  <svg {...base} fill="currentColor" stroke="none" {...p}>
+    <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z" />
+  </svg>
+)

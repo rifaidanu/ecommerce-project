@@ -1,9 +1,9 @@
 export default function Hero() {
   return (
-    <section className="relative h-100 overflow-hidden md:h-105">
+    <section className="relative h-125 overflow-hidden md:h-150">
       <img
-        src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1600&q=80&auto=format&fit=crop"
-        alt="Koleksi atasan pria dan wanita"
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80&auto=format&fit=crop"
+        alt="Wanita membawa tas belanja putih dan hitam"
         className="absolute inset-0 h-full w-full object-cover"
       />
 

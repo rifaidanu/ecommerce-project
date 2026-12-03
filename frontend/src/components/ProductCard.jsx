@@ -1,12 +1,16 @@
 import { useState } from 'react'
-import { ChevronLeftIcon, ChevronRightIcon, HeartIcon } from './icons.jsx'
+import { ChevronLeftIcon, ChevronRightIcon, HeartIcon, StarIcon } from './icons.jsx'
 
 const formatRupiah = (n) => 'Rp. ' + n.toLocaleString('id-ID')
+
+// 500 -> "500", 1200 -> "1,2rb", 2000 -> "2rb"
+const formatSold = (n) =>
+  n < 1000 ? String(n) : (Math.floor(n / 100) / 10).toLocaleString('id-ID') + 'rb'
 
 const arrowBtn =
   'absolute top-1/2 -translate-y-1/2 p-2 text-neutral-900 opacity-0 transition group-hover:opacity-100 hover:scale-110'
 
-export default function ProductCard({ name, category, price, images, isNew }) {
+export default function ProductCard({ name, category, price, originalPrice, rating, reviews, sold, images, isNew }) {
   const [index, setIndex] = useState(0)
   const go = (step) => setIndex((i) => (i + step + images.length) % images.length)
 
@@ -60,7 +64,32 @@ export default function ProductCard({ name, category, price, images, isNew }) {
       <div className="px-3 pb-2 pt-4 md:px-4">
         <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-navy/60">{category}</p>
         <h3 className="mt-1 text-sm font-semibold md:text-base">{name}</h3>
-        <p className="mt-1 text-sm font-bold md:text-base">{formatRupiah(price)}</p>
+        {rating != null && (
+          <p className="mt-1 flex items-center gap-1 text-[11px] md:text-xs">
+            <StarIcon className="size-3 text-amber-400" aria-hidden="true" />
+            <span className="font-semibold">{rating.toFixed(1)}</span>
+            <span className="text-navy/60">({reviews})</span>
+            {sold != null && (
+              <>
+                <span className="mx-0.5 text-navy/30">|</span>
+                <span className="text-navy/60">{formatSold(sold)} terjual</span>
+              </>
+            )}
+          </p>
+        )}
+        <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+          <span className="text-sm font-bold md:text-base">{formatRupiah(price)}</span>
+          {originalPrice > price && (
+            <>
+              <span className="text-[11px] font-light text-navy/50 line-through md:text-xs">
+                {formatRupiah(originalPrice)}
+              </span>
+              <span className="text-[11px] font-semibold text-red-600 md:text-xs">
+                -{Math.round((1 - price / originalPrice) * 100)}%
+              </span>
+            </>
+          )}
+        </p>
       </div>
     </article>
   )
