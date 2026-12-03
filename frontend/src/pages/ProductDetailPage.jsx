@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import ProductGallery from '../components/ProductGallery.jsx'
@@ -8,12 +8,15 @@ import SizePicker from '../components/SizePicker.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
 import ProductDetails from '../components/ProductDetails.jsx'
 import RelatedProducts from '../components/RelatedProducts.jsx'
-import { CartIcon } from '../components/icons.jsx'
+import SizeGuideDrawer from '../components/SizeGuideDrawer.jsx'
+import SizeRecommendationDrawer from '../components/SizeRecommendationDrawer.jsx'
+import { CartIcon, HangerIcon, RulerIcon } from '../components/icons.jsx'
 import { colorHex, getProductById } from '../data/products.js'
 
 const genderLabel = { Pria: 'Men', Wanita: 'Women' }
 
-const textLink = 'cursor-pointer text-xs text-navy/70 underline-offset-2 transition hover:text-navy hover:underline'
+const textLink =
+  'flex cursor-pointer items-center gap-1.5 text-xs text-navy/70 underline-offset-2 transition hover:text-navy hover:underline'
 
 export default function ProductDetailPage({ productId, onNavigate }) {
   const product = getProductById(productId)
@@ -45,6 +48,10 @@ function ProductDetail({ product, onNavigate }) {
     () => Object.keys(product.stock ?? {}).find((size) => product.stock[size] > 0) ?? null,
   )
 
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false)
+  const closeSizeGuide = useCallback(() => setSizeGuideOpen(false), [])
+  const [recommendOpen, setRecommendOpen] = useState(false)
+  const closeRecommend = useCallback(() => setRecommendOpen(false), [])
   const [quantity, setQuantity] = useState(1)
   const maxQuantity = selectedSize ? product.stock[selectedSize] : undefined
 
@@ -118,10 +125,12 @@ function ProductDetail({ product, onNavigate }) {
 
               {/* Link belum mengarah ke mana pun */}
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                <button type="button" className={textLink}>
+                <button type="button" onClick={() => setSizeGuideOpen(true)} className={textLink}>
+                  <RulerIcon className="size-4" aria-hidden="true" />
                   Panduan Ukuran
                 </button>
-                <button type="button" className={textLink}>
+                <button type="button" onClick={() => setRecommendOpen(true)} className={textLink}>
+                  <HangerIcon className="size-4" aria-hidden="true" />
                   Rekomendasi Ukuran
                 </button>
               </div>
@@ -147,6 +156,17 @@ function ProductDetail({ product, onNavigate }) {
       </div>
 
       <RelatedProducts product={product} onNavigate={onNavigate} />
+
+      <SizeGuideDrawer open={sizeGuideOpen} onClose={closeSizeGuide} product={product} />
+      <SizeRecommendationDrawer
+        open={recommendOpen}
+        onClose={closeRecommend}
+        product={product}
+        onSelectSize={(size) => {
+          selectSize(size)
+          closeRecommend()
+        }}
+      />
     </>
   )
 }

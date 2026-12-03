@@ -221,3 +221,77 @@ export const getProductInfo = (product) => {
     modelInfo: modelInfo[product.category],
   }
 }
+
+// Panduan ukuran lengkap (cm) untuk drawer "Panduan Ukuran".
+// Lebar Dada, Panjang Baju, dan Panjang Lengan diambil dari sizeChart di atas;
+// ukuran lain diturunkan dari lebar dada (data dummy).
+export const sizeGuideLabels = [
+  'Lingkar Dada',
+  'Lebar Dada',
+  'Panjang Baju',
+  'Lebar Bahu',
+  'Panjang Lengan',
+  'Lingkar Lengan',
+  'Lebar Pergelangan',
+  'Lingkar Pinggang',
+  'Lingkar Pinggul',
+]
+
+export const getSizeGuide = (product) => {
+  const { sizeChart } = byType[product.type] ?? byType['T-Shirt']
+  const sizes = Object.keys(product.stock ?? sizeChart.rows).filter((s) => sizeChart.rows[s])
+
+  const rows = sizes.map((size) => {
+    const [chest, length, sleeve] = sizeChart.rows[size]
+    const isShortSleeve = sleeve < 30
+    return {
+      size,
+      values: {
+        'Lingkar Dada': chest * 2,
+        'Lebar Dada': chest,
+        'Panjang Baju': length,
+        'Lebar Bahu': Math.round(chest * 0.86),
+        'Panjang Lengan': sleeve,
+        'Lingkar Lengan': Math.round(chest * 0.7),
+        'Lebar Pergelangan': Math.round(chest * (isShortSleeve ? 0.36 : 0.2)),
+        'Lingkar Pinggang': chest * 2 - 4,
+        'Lingkar Pinggul': chest * 2 + 2,
+      },
+    }
+  })
+
+  return { sizes, rows }
+}
+
+// --- Rekomendasi ukuran (logika dummy) ---
+export const fitOptions = [
+  { value: 'slim', label: 'Pas Badan', ease: 4 },
+  { value: 'regular', label: 'Regular', ease: 8 },
+  { value: 'loose', label: 'Longgar', ease: 14 },
+]
+
+// Kembalikan { size, estimated, tooSmall } atau null kalau data tidak cukup.
+// Lingkar dada/pinggang tubuh diperkirakan dari tinggi & berat bila tidak diisi,
+// lalu dicari ukuran terkecil yang lingkar dada & pinggang bajunya cukup
+// untuk tubuh + kelonggaran sesuai preferensi fit.
+export const recommendSize = (product, { height, weight, chest, waist, fit }) => {
+  if (!height || !weight) return null
+  const ease = fitOptions.find((f) => f.value === fit)?.ease ?? 8
+
+  const bodyChest = chest || 0.25 * height + 0.6 * weight + 8
+  const bodyWaist = waist || bodyChest - 10
+
+  const { rows } = getSizeGuide(product)
+  if (rows.length === 0) return null
+
+  const match = rows.find(
+    ({ values }) =>
+      values['Lingkar Dada'] >= bodyChest + ease && values['Lingkar Pinggang'] >= bodyWaist + ease,
+  )
+
+  return {
+    size: (match ?? rows[rows.length - 1]).size,
+    estimated: !chest || !waist,
+    tooSmall: !match,
+  }
+}

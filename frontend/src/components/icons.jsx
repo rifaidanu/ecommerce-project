@@ -97,3 +97,17 @@ export const TruckIcon = (p) => (
     <circle cx="17" cy="17.5" r="1.8" />
   </svg>
 )
+
+export const RulerIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 15.5 15.5 2.5l6 6-13 13-6-6Z" />
+    <path d="m6.5 11.5 2 2M9.5 8.5l1.5 1.5M12.5 5.5l2 2M8 10l1 1M11 7l1 1" />
+  </svg>
+)
+
+export const HangerIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 7.5a2.2 2.2 0 1 1 2.2-2.2c0 1-.7 1.6-1.4 2-.5.3-.8.8-.8 1.3v.4" />
+    <path d="M12 9 3.2 15.2a1.3 1.3 0 0 0 .8 2.3h16a1.3 1.3 0 0 0 .8-2.3L12 9Z" />
+  </svg>
+)
