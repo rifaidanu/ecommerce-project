@@ -75,6 +75,12 @@ export const BagIcon = (p) => (
   </svg>
 )
 
+export const CheckIcon = (p) => (
+  <svg {...base} strokeWidth={2.5} {...p}>
+    <path d="m5 12 5 5L20 7" />
+  </svg>
+)
+
 export const StarIcon = (p) => (
   <svg {...base} fill="currentColor" stroke="none" {...p}>
     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z" />

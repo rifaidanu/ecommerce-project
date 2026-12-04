@@ -52,7 +52,13 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
           <button type="button" aria-label="Akun" className={iconBtn}>
             <UserIcon className="size-5" />
           </button>
-          <button type="button" aria-label="Keranjang" className={iconBtn}>
+          <button
+            type="button"
+            aria-label="Keranjang"
+            aria-current={activePage === 'cart' ? 'page' : undefined}
+            onClick={() => onNavigate?.('/cart')}
+            className={iconBtn}
+          >
             <CartIcon className="size-5" />
           </button>
           <button type="button" aria-label="Menu" className={iconBtn}>
