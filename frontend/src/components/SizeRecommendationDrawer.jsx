@@ -3,10 +3,10 @@ import Drawer from './Drawer.jsx'
 import { fitOptions, recommendSize } from '../data/productInfo.js'
 
 const fields = [
-  { name: 'height', label: 'Tinggi Badan', unit: 'cm', min: 100, max: 220, required: true },
-  { name: 'weight', label: 'Berat Badan', unit: 'kg', min: 30, max: 200, required: true },
-  { name: 'chest', label: 'Lingkar Dada', unit: 'cm', min: 60, max: 160 },
-  { name: 'waist', label: 'Lingkar Pinggang', unit: 'cm', min: 50, max: 150 },
+  { name: 'height', label: 'Height', unit: 'cm', min: 100, max: 220, required: true },
+  { name: 'weight', label: 'Weight', unit: 'kg', min: 30, max: 200, required: true },
+  { name: 'chest', label: 'Chest', unit: 'cm', min: 60, max: 160 },
+  { name: 'waist', label: 'Waist', unit: 'cm', min: 50, max: 150 },
 ]
 
 const emptyForm = { height: '', weight: '', chest: '', waist: '', fit: 'regular' }
@@ -37,14 +37,14 @@ export default function SizeRecommendationDrawer({ open, onClose, product, onSel
   const soldOut = stock === 0
 
   return (
-    <Drawer open={open} onClose={onClose} title="Rekomendasi Ukuran" subtitle={product.name}>
+    <Drawer open={open} onClose={onClose} title="Size Recommendation" subtitle={product.name}>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {fields.map((f) => (
             <label key={f.name} className="block">
               <span className="text-sm font-semibold text-navy">
                 {f.label}
-                {!f.required && <span className="font-normal text-navy/60"> (opsional)</span>}
+                {!f.required && <span className="font-normal text-navy/60"> (optional)</span>}
               </span>
               <span className="mt-1.5 flex border-[1.5px] border-navy/30 bg-white focus-within:border-navy">
                 <input
@@ -66,7 +66,7 @@ export default function SizeRecommendationDrawer({ open, onClose, product, onSel
         </div>
 
         <fieldset>
-          <legend className="text-sm font-semibold text-navy">Preferensi Fit</legend>
+          <legend className="text-sm font-semibold text-navy">Fit Preference</legend>
           <div className="mt-1.5 grid grid-cols-3">
             {fitOptions.map((opt) => {
               const checked = form.fit === opt.value
@@ -96,36 +96,36 @@ export default function SizeRecommendationDrawer({ open, onClose, product, onSel
           type="submit"
           className="h-12 w-full cursor-pointer bg-navy text-sm font-semibold text-white transition hover:bg-navy/90 md:text-base"
         >
-          Lihat Rekomendasi
+          Get Recommendation
         </button>
       </form>
 
       {result && (
         <div aria-live="polite" className="mt-6 bg-[#e3e5f3] px-5 py-5">
-          <p className="text-sm text-navy/80">Ukuran yang kami rekomendasikan:</p>
+          <p className="text-sm text-navy/80">Our recommended size:</p>
           <p className="mt-1 font-serif text-5xl text-navy">{result.size}</p>
 
           {result.tooSmall && (
             <p className="mt-2 text-xs text-red-600">
-              Ukuran terbesar produk ini mungkin masih terasa sempit untukmu.
+              This product's largest size may still feel tight on you.
             </p>
           )}
           {result.estimated && (
             <p className="mt-2 text-xs text-navy/70">
-              Lingkar dada/pinggang diperkirakan dari tinggi dan berat badan. Isi keduanya untuk hasil lebih
-              akurat.
+              Chest and waist were estimated from your height and weight. Fill in both for a more
+              accurate result.
             </p>
           )}
 
           {soldOut ? (
-            <p className="mt-4 text-sm font-semibold text-red-600">Stok ukuran {result.size} sedang habis.</p>
+            <p className="mt-4 text-sm font-semibold text-red-600">Size {result.size} is currently out of stock.</p>
           ) : (
             <button
               type="button"
               onClick={() => onSelectSize(result.size)}
               className="mt-4 h-11 w-full cursor-pointer border-[1.5px] border-navy text-sm font-semibold text-navy transition hover:bg-navy hover:text-white"
             >
-              Pilih Ukuran {result.size}
+              Select Size {result.size}
             </button>
           )}
         </div>

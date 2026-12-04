@@ -28,7 +28,7 @@ export default function ProductDetailPage({ productId, onNavigate }) {
         {product ? (
           <ProductDetail key={product.id} product={product} onNavigate={onNavigate} />
         ) : (
-          <p className="text-sm text-navy/70">Produk tidak ditemukan.</p>
+          <p className="text-sm text-navy/70">Product not found.</p>
         )}
       </main>
     </div>
@@ -130,11 +130,11 @@ function ProductDetail({ product, onNavigate }) {
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                 <button type="button" onClick={() => setSizeGuideOpen(true)} className={textLink}>
                   <RulerIcon className="size-4" aria-hidden="true" />
-                  Panduan Ukuran
+                  Size Guide
                 </button>
                 <button type="button" onClick={() => setRecommendOpen(true)} className={textLink}>
                   <HangerIcon className="size-4" aria-hidden="true" />
-                  Rekomendasi Ukuran
+                  Size Recommendation
                 </button>
               </div>
             </div>
@@ -148,7 +148,7 @@ function ProductDetail({ product, onNavigate }) {
               className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-3 bg-navy px-6 text-sm font-semibold text-white transition hover:bg-navy/90 disabled:cursor-not-allowed disabled:bg-navy/40 md:text-base"
             >
               <CartIcon className="size-5" aria-hidden="true" />
-              Tambah ke Keranjang
+              Add to Cart
             </button>
           </div>
         </section>

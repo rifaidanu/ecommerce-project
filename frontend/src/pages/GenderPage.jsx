@@ -18,7 +18,7 @@ export default function GenderPage({ gender, categorySlug: activeSlug, onNavigat
 
   const basePath = `/${gender.slug}`
   const tabs = [
-    { key: 'all', label: 'Semua', path: basePath, active: !category },
+    { key: 'all', label: 'All', path: basePath, active: !category },
     ...availableCategories.map((c) => ({
       key: c.name,
       label: c.name,
@@ -38,11 +38,11 @@ export default function GenderPage({ gender, categorySlug: activeSlug, onNavigat
           ? [{ label: gender.label, path: basePath }, { label: category.name }]
           : [{ label: gender.label }]
       }
-      intro={<CategoryTabs items={tabs} label={`Kategori ${gender.label}`} onNavigate={onNavigate} />}
+      intro={<CategoryTabs items={tabs} label={`${gender.label} categories`} onNavigate={onNavigate} />}
       emptyMessage={
         category
-          ? `Belum ada produk ${category.name} untuk ${gender.label}.`
-          : `Belum ada produk untuk ${gender.label}.`
+          ? `No ${category.name} products for ${gender.label} yet.`
+          : `No products for ${gender.label} yet.`
       }
       onNavigate={onNavigate}
     />

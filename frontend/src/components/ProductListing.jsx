@@ -62,7 +62,7 @@ export default function ProductListing({
       <Navbar activePage={activePage} onNavigate={onNavigate}>
         <div className="flex items-center justify-between gap-3">
           <p className="whitespace-nowrap text-xs text-white md:text-sm">
-            Hasil: <span className="font-semibold">{results.length}</span> produk
+            Results: <span className="font-semibold">{results.length}</span> products
           </p>
 
           <div className="-mr-2 flex gap-1">
@@ -92,7 +92,7 @@ export default function ProductListing({
                 key={chip.key}
                 type="button"
                 onClick={() => setFilters(chip.remove)}
-                aria-label={`Hapus filter ${chip.label}`}
+                aria-label={`Remove filter ${chip.label}`}
                 className="flex cursor-pointer items-center gap-1.5 border border-navy/30 bg-white px-2.5 py-1 text-xs text-navy transition hover:border-navy"
               >
                 {chip.label}
@@ -106,7 +106,7 @@ export default function ProductListing({
               onClick={() => setFilters(emptyFilters)}
               className="cursor-pointer px-1 text-xs font-semibold text-navy underline underline-offset-2 hover:text-navy/70"
             >
-              Hapus semua
+              Clear all
             </button>
           </div>
         )}
@@ -119,14 +119,14 @@ export default function ProductListing({
           </div>
         ) : (
           <div className="mt-16 text-center">
-            <p className="font-serif text-xl text-navy">Produk tidak ditemukan</p>
+            <p className="font-serif text-xl text-navy">No products found</p>
             {chips.length > 0 ? (
               <button
                 type="button"
                 onClick={() => setFilters(emptyFilters)}
                 className="mt-4 cursor-pointer bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy/90"
               >
-                Hapus semua filter
+                Clear all filters
               </button>
             ) : (
               <p className="mt-1 text-sm text-navy/70">{emptyMessage}</p>

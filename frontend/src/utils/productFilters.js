@@ -1,13 +1,13 @@
 // Urutkan & filter daftar produk (dipakai di halaman kategori)
 
 export const sortOptions = [
-  { value: 'relevan', label: 'Paling Relevan' },
-  { value: 'terbaru', label: 'Terbaru' },
-  { value: 'terlaris', label: 'Terlaris' },
-  { value: 'rating', label: 'Rating Tertinggi' },
-  { value: 'termurah', label: 'Harga Terendah' },
-  { value: 'termahal', label: 'Harga Tertinggi' },
-  { value: 'diskon', label: 'Diskon Terbesar' },
+  { value: 'relevan', label: 'Most Relevant' },
+  { value: 'terbaru', label: 'Newest' },
+  { value: 'terlaris', label: 'Best Selling' },
+  { value: 'rating', label: 'Highest Rated' },
+  { value: 'termurah', label: 'Price: Low to High' },
+  { value: 'termahal', label: 'Price: High to Low' },
+  { value: 'diskon', label: 'Biggest Discount' },
 ]
 
 const discountOf = (p) => (p.originalPrice > p.price ? 1 - p.price / p.originalPrice : 0)
@@ -45,20 +45,20 @@ export const emptyFilters = {
 }
 
 export const genderOptions = [
-  { value: 'Pria', label: 'Pria' },
-  { value: 'Wanita', label: 'Wanita' },
+  { value: 'Men', label: 'Men' },
+  { value: 'Women', label: 'Women' },
 ]
 
 export const ratingOptions = [
-  { value: 0, label: 'Semua' },
-  { value: 4, label: '4 ke atas' },
-  { value: 4.5, label: '4.5 ke atas' },
+  { value: 0, label: 'All' },
+  { value: 4, label: '4 & up' },
+  { value: 4.5, label: '4.5 & up' },
 ]
 
 export const pricePresets = [
-  { label: '< Rp 150rb', min: '', max: 150000 },
-  { label: 'Rp 150–300rb', min: 150000, max: 300000 },
-  { label: '> Rp 300rb', min: 300000, max: '' },
+  { label: 'Under Rp 150k', min: '', max: 150000 },
+  { label: 'Rp 150k–300k', min: 150000, max: 300000 },
+  { label: 'Over Rp 300k', min: 300000, max: '' },
 ]
 
 export const productColors = (p) => [...new Set((p.gallery ?? []).map((g) => g.color).filter(Boolean))]
@@ -83,7 +83,7 @@ export const activeFilterChips = (f) => {
   const without = (key, value) => (prev) => ({ ...prev, [key]: prev[key].filter((v) => v !== value) })
 
   f.genders.forEach((g) => chips.push({ key: `g-${g}`, label: g, remove: without('genders', g) }))
-  f.sizes.forEach((s) => chips.push({ key: `s-${s}`, label: `Ukuran ${s}`, remove: without('sizes', s) }))
+  f.sizes.forEach((s) => chips.push({ key: `s-${s}`, label: `Size ${s}`, remove: without('sizes', s) }))
   f.colors.forEach((c) => chips.push({ key: `c-${c}`, label: c, remove: without('colors', c) }))
 
   if (f.priceMin !== '' || f.priceMax !== '') {
@@ -99,10 +99,10 @@ export const activeFilterChips = (f) => {
   if (f.minRating) {
     chips.push({ key: 'rating', label: `★ ${f.minRating}+`, remove: (prev) => ({ ...prev, minRating: 0 }) })
   }
-  if (f.onSale) chips.push({ key: 'sale', label: 'Diskon', remove: (prev) => ({ ...prev, onSale: false }) })
-  if (f.isNew) chips.push({ key: 'new', label: 'Produk Baru', remove: (prev) => ({ ...prev, isNew: false }) })
+  if (f.onSale) chips.push({ key: 'sale', label: 'On Sale', remove: (prev) => ({ ...prev, onSale: false }) })
+  if (f.isNew) chips.push({ key: 'new', label: 'New Arrivals', remove: (prev) => ({ ...prev, isNew: false }) })
   if (f.inStock) {
-    chips.push({ key: 'stock', label: 'Stok Tersedia', remove: (prev) => ({ ...prev, inStock: false }) })
+    chips.push({ key: 'stock', label: 'In Stock', remove: (prev) => ({ ...prev, inStock: false }) })
   }
   return chips
 }

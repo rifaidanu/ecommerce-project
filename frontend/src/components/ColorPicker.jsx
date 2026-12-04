@@ -2,7 +2,7 @@ export default function ColorPicker({ colors, selected, onSelect, colorHex }) {
   return (
     <fieldset>
       <legend className="text-sm font-semibold text-navy md:text-base">
-        Pilih Warna : <span className="font-normal text-navy/70">{selected}</span>
+        Select Color: <span className="font-normal text-navy/70">{selected}</span>
       </legend>
 
       <div className="mt-3 flex flex-wrap gap-3">

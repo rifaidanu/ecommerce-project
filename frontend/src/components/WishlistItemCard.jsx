@@ -89,7 +89,7 @@ export default function WishlistItemCard({
                   <button
                     key={color}
                     type="button"
-                    aria-label={`Pilih warna ${color}`}
+                    aria-label={`Select color ${color}`}
                     aria-pressed={isSelected}
                     onClick={() => setSelectedColor(color)}
                     style={{ backgroundColor: color }}
@@ -109,7 +109,7 @@ export default function WishlistItemCard({
       <div className="flex flex-row items-center justify-between gap-3 sm:flex-col sm:items-end sm:justify-between">
         <button
           type="button"
-          aria-label={`Hapus ${name} dari wishlist`}
+          aria-label={`Remove ${name} from wishlist`}
           onClick={() => onRemove?.(id)}
           className="cursor-pointer p-1 text-navy/80 transition hover:text-red-600"
         >
@@ -123,7 +123,7 @@ export default function WishlistItemCard({
             className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-navy px-5 py-2 text-xs font-semibold text-white transition hover:bg-navy/90"
           >
             <CartIcon className="size-4" />
-            <span>{addedToCart ? 'Ditambahkan!' : 'Pindahkan ke Keranjang'}</span>
+            <span>{addedToCart ? 'Added!' : 'Move to Cart'}</span>
           </button>
 
           <button
@@ -131,7 +131,7 @@ export default function WishlistItemCard({
             onClick={() => onRemove?.(id)}
             className="mt-1.5 cursor-pointer text-xs font-semibold text-navy transition hover:underline"
           >
-            Hapus dari Wishlist
+            Remove from Wishlist
           </button>
         </div>
       </div>

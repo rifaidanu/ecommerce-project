@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar.jsx'
 import CartItemCard from '../components/CartItemCard.jsx'
 import OrderDetails from '../components/OrderDetails.jsx'
 import YouMightAlsoLike from '../components/YouMightAlsoLike.jsx'
+import { saveCheckoutItems } from '../utils/checkout.js'
 
 const initialCartItems = [
   {
@@ -102,9 +103,9 @@ export default function CartPage({ onNavigate }) {
               ))
             ) : (
               <div className="rounded-2xl border border-navy/10 bg-white p-8 text-center">
-                <p className="font-serif text-lg text-navy">Keranjang masih kosong</p>
+                <p className="font-serif text-lg text-navy">Your cart is empty</p>
                 <p className="mt-1 text-sm text-navy/65">
-                  Tambahkan produk pilihanmu untuk melanjutkan checkout.
+                  Add some products to continue to checkout.
                 </p>
               </div>
             )}
@@ -112,6 +113,11 @@ export default function CartPage({ onNavigate }) {
 
           <OrderDetails
             {...summary}
+            onCheckout={() => {
+              // Bawa item yang dicentang ke halaman checkout
+              saveCheckoutItems(items.filter((item) => item.selected))
+              onNavigate?.('/checkout')
+            }}
             onBackToShopping={() => onNavigate?.('/')}
           />
         </div>
@@ -119,6 +125,7 @@ export default function CartPage({ onNavigate }) {
         <YouMightAlsoLike
           wishlistIds={wishlistIds}
           onToggleWishlist={handleToggleWishlist}
+          onNavigate={onNavigate}
         />
       </main>
     </div>

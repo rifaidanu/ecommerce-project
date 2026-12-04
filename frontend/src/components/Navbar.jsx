@@ -1,8 +1,9 @@
 import { useCallback, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { CartIcon, HeartIcon, SearchIcon, UserIcon } from './icons.jsx'
+import { CartIcon, HeartIcon, SearchIcon } from './icons.jsx'
 import SearchOverlay from './SearchOverlay.jsx'
 import { addRecentSearch } from '../utils/recentSearches.js'
+import logoWhite from '../assets/logo-white.png'
 
 const iconBtn = 'cursor-pointer text-white/90 transition hover:text-white hover:scale-110'
 
@@ -48,8 +49,8 @@ export default function Navbar({ activePage = 'home', onNavigate, children }) {
             : 'bg-linear-to-b from-black/30 via-black/10 via-60% to-transparent pb-6'
         }`}
       >
-        <div className="page-container flex items-center justify-between gap-6 py-4">
-          <nav className="flex items-center gap-6 font-serif text-lg tracking-wide text-white">
+        <div className="page-container grid grid-cols-[1fr_auto_1fr] items-center gap-6 py-4">
+          <nav className="flex items-center gap-6 justify-self-start font-serif text-lg tracking-wide text-white">
             {[
               ['men', 'MAN'],
               ['women', 'WOMAN'],
@@ -71,7 +72,15 @@ export default function Navbar({ activePage = 'home', onNavigate, children }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-4">
+          <a href="/" onClick={(e) => handleNavClick(e, '/')} aria-label="Dearlywear - Home" className="block">
+            <img
+              src={logoWhite}
+              alt="Dearlywear"
+              className="h-10 w-auto transition hover:opacity-85"
+            />
+          </a>
+
+          <div className="flex items-center gap-4 justify-self-end">
             <form
               role="search"
               action="/search"
@@ -84,10 +93,10 @@ export default function Navbar({ activePage = 'home', onNavigate, children }) {
                 name="q"
                 defaultValue={currentQuery}
                 placeholder="Search"
-                aria-label="Cari produk"
+                aria-label="Search products"
                 className="w-full bg-transparent text-sm text-neutral-700 placeholder:text-neutral-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
-              <button type="submit" aria-label="Cari" className="cursor-pointer">
+              <button type="submit" aria-label="Search" className="cursor-pointer">
                 <SearchIcon className="size-4 text-neutral-500" />
               </button>
             </form>
@@ -95,7 +104,7 @@ export default function Navbar({ activePage = 'home', onNavigate, children }) {
             {/* HP: ikon pencarian membuka layar pencarian penuh */}
             <button
               type="button"
-              aria-label="Cari produk"
+              aria-label="Search products"
               aria-haspopup="dialog"
               aria-expanded={searchOpen}
               onClick={openSearch}
@@ -113,12 +122,9 @@ export default function Navbar({ activePage = 'home', onNavigate, children }) {
             >
               <HeartIcon className="size-5" />
             </button>
-            <button type="button" aria-label="Akun" className={iconBtn}>
-              <UserIcon className="size-5" />
-            </button>
             <button
               type="button"
-              aria-label="Keranjang"
+              aria-label="Cart"
               aria-current={activePage === 'cart' ? 'page' : undefined}
               onClick={() => onNavigate?.('/cart')}
               className={iconBtn}

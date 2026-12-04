@@ -64,7 +64,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Cari produk"
+      aria-label="Search products"
       inert={!open}
       className={`fixed inset-0 z-70 flex flex-col bg-cream text-navy transition duration-200 ${
         open ? 'opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
@@ -86,8 +86,8 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
             enterKeyHint="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari produk, warna, kategori…"
-            aria-label="Cari produk"
+            placeholder="Search products, colors, categories…"
+            aria-label="Search products"
             className="w-full bg-transparent text-sm text-navy placeholder:text-navy/40 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {hasQuery && (
@@ -97,7 +97,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
                 setQuery('')
                 inputRef?.current?.focus()
               }}
-              aria-label="Hapus teks"
+              aria-label="Clear text"
               className="cursor-pointer text-lg leading-none text-navy/50"
             >
               ×
@@ -105,7 +105,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
           )}
         </label>
         <button type="button" onClick={onClose} className="cursor-pointer text-sm font-semibold">
-          Batal
+          Cancel
         </button>
       </form>
 
@@ -113,7 +113,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
         {hasQuery ? (
           suggestions.length > 0 ? (
             <>
-              <p className={sectionTitle}>Produk</p>
+              <p className={sectionTitle}>Products</p>
               <ul className="mt-3 divide-y divide-navy/10">
                 {suggestions.map((p) => (
                   <li key={p.id}>
@@ -148,12 +148,12 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
                 onClick={() => submitSearch(query)}
                 className="mt-4 w-full cursor-pointer bg-navy py-3 text-sm font-semibold text-white transition hover:bg-navy/90"
               >
-                Lihat semua {totalMatches} hasil untuk “{query.trim()}”
+                See all {totalMatches} results for “{query.trim()}”
               </button>
             </>
           ) : (
             <p className="mt-10 text-center text-sm text-navy/70">
-              Tidak ada produk yang cocok dengan “{query.trim()}”.
+              No products match “{query.trim()}”.
             </p>
           )
         ) : (
@@ -161,7 +161,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
             {recent.length > 0 && (
               <section className="mb-8">
                 <div className="flex items-center justify-between">
-                  <p className={sectionTitle}>Pencarian Terakhir</p>
+                  <p className={sectionTitle}>Recent Searches</p>
                   <button
                     type="button"
                     onClick={() => {
@@ -170,7 +170,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
                     }}
                     className="cursor-pointer text-xs font-semibold underline underline-offset-2"
                   >
-                    Hapus semua
+                    Clear all
                   </button>
                 </div>
                 <ul className="mt-2">
@@ -190,7 +190,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
                           removeRecentSearch(q)
                           setRecent(getRecentSearches())
                         }}
-                        aria-label={`Hapus "${q}" dari riwayat`}
+                        aria-label={`Remove "${q}" from history`}
                         className="cursor-pointer px-2 text-lg leading-none text-navy/40"
                       >
                         ×
@@ -202,7 +202,7 @@ export default function SearchOverlay({ open, onClose, onNavigate, inputRef }) {
             )}
 
             <section>
-              <p className={sectionTitle}>Kategori Populer</p>
+              <p className={sectionTitle}>Popular Categories</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {POPULAR.filter((name) => categories.some((c) => c.name === name)).map((name) => (
                   <button

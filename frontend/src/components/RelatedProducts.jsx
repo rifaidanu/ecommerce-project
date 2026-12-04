@@ -33,7 +33,7 @@ export default function RelatedProducts({ product, onNavigate }) {
 
   return (
     <section className="mt-20">
-      <h2 className="font-serif text-3xl md:text-4xl">Anda Mungkin Juga Suka</h2>
+      <h2 className="font-serif text-3xl md:text-4xl">You May Also Like</h2>
       <div className="mt-6 grid grid-cols-2 gap-y-10 md:grid-cols-4">
         {related.map((p) => (
           <ProductCard key={p.id} {...p} onOpen={() => onNavigate?.(`/product/${p.id}`)} />

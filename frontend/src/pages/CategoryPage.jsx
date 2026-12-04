@@ -13,7 +13,7 @@ export default function CategoryPage({ slug, onNavigate }) {
       activePage="category"
       products={categoryProducts}
       breadcrumb={category ? [{ label: category.name }] : null}
-      emptyMessage="Belum ada produk di kategori ini."
+      emptyMessage="No products in this category yet."
       onNavigate={onNavigate}
     />
   )

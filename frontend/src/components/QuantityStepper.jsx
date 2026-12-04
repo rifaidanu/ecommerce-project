@@ -6,7 +6,7 @@ export default function QuantityStepper({ value, min = 1, max, onChange }) {
     <div className="flex h-12 shrink-0 border-[1.5px] border-navy">
       <button
         type="button"
-        aria-label="Kurangi jumlah"
+        aria-label="Decrease quantity"
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
         className={stepBtn}
@@ -18,7 +18,7 @@ export default function QuantityStepper({ value, min = 1, max, onChange }) {
       </span>
       <button
         type="button"
-        aria-label="Tambah jumlah"
+        aria-label="Increase quantity"
         onClick={() => onChange(value + 1)}
         disabled={max != null && value >= max}
         className={stepBtn}

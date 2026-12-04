@@ -133,3 +133,39 @@ export const FilterIcon = (p) => (
     <circle cx="17" cy="18" r="2" />
   </svg>
 )
+
+export const MapPinIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+    <circle cx="12" cy="10" r="2.3" />
+  </svg>
+)
+
+export const CashIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="6.5" width="19" height="11" rx="1" />
+    <circle cx="12" cy="12" r="2.5" />
+    <path d="M6 9.5v5M18 9.5v5" />
+  </svg>
+)
+
+export const BankIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 9.5 12 4l9 5.5H3Z" />
+    <path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 20h17" />
+  </svg>
+)
+
+export const CreditCardIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="5.5" width="19" height="13" rx="1.5" />
+    <path d="M2.5 9.5h19M6 15h4" />
+  </svg>
+)
+
+export const TicketIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3v4Z" transform="translate(0 2)" />
+    <path d="M14 6v2M14 11v2M14 16v2" />
+  </svg>
+)

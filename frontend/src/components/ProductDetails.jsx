@@ -57,15 +57,15 @@ export default function ProductDetails({ product }) {
 
   return (
     <div className="border-t border-navy/15">
-      <h2 className="sr-only">Informasi Produk</h2>
+      <h2 className="sr-only">Product Information</h2>
 
       {product.description && (
-        <Section title="Deskripsi" defaultOpen>
+        <Section title="Description" defaultOpen>
           <p>{product.description}</p>
         </Section>
       )}
 
-      <Section title="Detail & Bahan">
+      <Section title="Details & Materials">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
           {info.details.map(([label, value]) => (
             <div key={label} className="contents">
@@ -76,13 +76,13 @@ export default function ProductDetails({ product }) {
         </dl>
       </Section>
 
-      <Section title="Ukuran">
+      <Section title="Size Chart">
         <div className="overflow-x-auto">
           <table className="w-full min-w-80 border-collapse text-center">
-            <caption className="mb-2 text-left text-xs text-navy/60">Dalam satuan cm</caption>
+            <caption className="mb-2 text-left text-xs text-navy/60">All measurements in cm</caption>
             <thead>
               <tr className="bg-navy text-white">
-                <th scope="col" className="px-3 py-2 font-semibold">Ukuran</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Size</th>
                 {info.sizeChart.columns.map((col) => (
                   <th key={col} scope="col" className="px-3 py-2 font-semibold">
                     {col}
@@ -109,11 +109,11 @@ export default function ProductDetails({ product }) {
         {info.modelInfo && <p className="mt-3 text-xs text-navy/70">{info.modelInfo}</p>}
       </Section>
 
-      <Section title="Perawatan">
+      <Section title="Care">
         <BulletList items={info.care} />
       </Section>
 
-      <Section title="Pengiriman & Pengembalian">
+      <Section title="Shipping & Returns">
         <BulletList items={shippingAndReturns} />
       </Section>
     </div>

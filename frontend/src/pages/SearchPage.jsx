@@ -11,11 +11,11 @@ export default function SearchPage({ query, onNavigate }) {
     <ProductListing
       activePage="search"
       products={results}
-      breadcrumb={[{ label: query ? `Pencarian: "${query}"` : 'Pencarian' }]}
+      breadcrumb={[{ label: query ? `Search: "${query}"` : 'Search' }]}
       emptyMessage={
         query
-          ? `Tidak ada produk yang cocok dengan "${query}". Coba kata kunci lain.`
-          : 'Ketik nama produk di kolom pencarian.'
+          ? `No products match "${query}". Try another keyword.`
+          : 'Type a product name in the search box.'
       }
       onNavigate={onNavigate}
     />

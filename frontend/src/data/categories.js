@@ -29,8 +29,8 @@ export const getCategoryProducts = (category, products) => {
 
 // Bagian toko per gender: slug URL -> nilai `category` di data produk
 export const genders = [
-  { slug: 'men', value: 'Pria', label: 'Men' },
-  { slug: 'women', value: 'Wanita', label: 'Women' },
+  { slug: 'men', value: 'Men', label: 'Men' },
+  { slug: 'women', value: 'Women', label: 'Women' },
 ]
 
 export const getGenderBySlug = (slug) => genders.find((g) => g.slug === slug)

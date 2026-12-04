@@ -29,7 +29,7 @@ export default function CartItemCard({
           type="button"
           role="checkbox"
           aria-checked={selected}
-          aria-label={`Pilih ${name}`}
+          aria-label={`Select ${name}`}
           onClick={() => onToggleSelect?.(id)}
           className={`grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm border transition ${
             selected
@@ -78,11 +78,11 @@ export default function CartItemCard({
         <div
           className="inline-flex items-center rounded-full border border-navy/15 bg-white text-navy"
           role="group"
-          aria-label={`Jumlah ${name}`}
+          aria-label={`Quantity of ${name}`}
         >
           <button
             type="button"
-            aria-label={`Kurangi jumlah ${name}`}
+            aria-label={`Decrease quantity of ${name}`}
             disabled={quantity <= 1}
             onClick={() => onQuantityChange?.(id, quantity - 1)}
             className="cursor-pointer rounded-l-full px-3 py-1 text-sm font-medium transition hover:bg-navy/5 disabled:cursor-not-allowed disabled:opacity-40"
@@ -94,7 +94,7 @@ export default function CartItemCard({
           </span>
           <button
             type="button"
-            aria-label={`Tambah jumlah ${name}`}
+            aria-label={`Increase quantity of ${name}`}
             onClick={() => onQuantityChange?.(id, quantity + 1)}
             className="cursor-pointer rounded-r-full px-3 py-1 text-sm font-medium transition hover:bg-navy/5"
           >
@@ -105,7 +105,7 @@ export default function CartItemCard({
         <div className="flex flex-col items-end justify-between sm:h-full sm:py-0.5">
           <button
             type="button"
-            aria-label={`Hapus ${name} dari keranjang`}
+            aria-label={`Remove ${name} from cart`}
             onClick={() => onRemove?.(id)}
             className="cursor-pointer p-1 text-navy/80 transition hover:text-red-600"
           >

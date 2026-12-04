@@ -34,13 +34,13 @@ export default function SortDropdown({ value, onChange, buttonClass }) {
         className={buttonClass}
       >
         <SortIcon className="size-3.5" aria-hidden="true" />
-        Urutkan<span className="hidden sm:inline"> Berdasarkan</span>
+        Sort<span className="hidden sm:inline"> By</span>
       </button>
 
       <ul
         id={listId}
         role="listbox"
-        aria-label="Urutkan berdasarkan"
+        aria-label="Sort by"
         className={`absolute right-0 top-full z-10 mt-2 w-52 origin-top-right bg-white py-1 text-sm text-navy shadow-lg ring-1 ring-navy/10 transition duration-150 ${
           open ? 'scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0'
         }`}

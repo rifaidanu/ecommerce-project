@@ -15,7 +15,7 @@ export default function Breadcrumb({ items, onNavigate }) {
           <a
             href="/"
             onClick={(e) => handleClick(e, '/')}
-            aria-label="Beranda"
+            aria-label="Home"
             className="block transition hover:text-navy/60"
           >
             <HomeIcon className="size-4" />

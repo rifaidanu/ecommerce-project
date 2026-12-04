@@ -55,7 +55,7 @@ export default function Drawer({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label={`Tutup ${title}`}
+            aria-label={`Close ${title}`}
             className="grid size-9 shrink-0 cursor-pointer place-items-center text-2xl leading-none text-navy transition hover:bg-navy/10"
           >
             ×

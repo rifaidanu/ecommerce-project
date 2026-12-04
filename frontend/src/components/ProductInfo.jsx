@@ -19,7 +19,7 @@ export default function ProductInfo({ name, price, originalPrice, rating, review
         {sold != null && (
           <p className="flex items-center gap-1.5 text-navy/70">
             <BagIcon className="size-4 text-navy" aria-hidden="true" />
-            <span>{formatCount(sold)} Terjual</span>
+            <span>{formatCount(sold)} sold</span>
           </p>
         )}
       </div>
@@ -41,8 +41,8 @@ export default function ProductInfo({ name, price, originalPrice, rating, review
       <div className="mt-8 flex items-center gap-4 bg-[#e3e5f3] px-5 py-4">
         <TruckIcon className="size-9 shrink-0 text-navy" aria-hidden="true" />
         <div>
-          <p className="text-sm font-bold text-navy md:text-base">Gratis Ongkir</p>
-          <p className="text-xs text-navy/70 md:text-sm">Min. Belanja {formatRupiah(FREE_SHIPPING_MIN)}</p>
+          <p className="text-sm font-bold text-navy md:text-base">Free Shipping</p>
+          <p className="text-xs text-navy/70 md:text-sm">Min. purchase {formatRupiah(FREE_SHIPPING_MIN)}</p>
         </div>
       </div>
     </div>

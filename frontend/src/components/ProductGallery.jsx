@@ -21,7 +21,7 @@ export default function ProductGallery({ images, name, isNew, active, onActiveCh
           <img
             key={src}
             src={src}
-            alt={`${name} – foto ${i + 1}`}
+            alt={`${name} – photo ${i + 1}`}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
               i === active ? 'opacity-100' : 'opacity-0'
             }`}
@@ -35,7 +35,7 @@ export default function ProductGallery({ images, name, isNew, active, onActiveCh
         )}
         <button
           type="button"
-          aria-label={`Tambah ${name} ke wishlist`}
+          aria-label={`Add ${name} to wishlist`}
           className={`${roundBtn} absolute right-3 top-3 md:right-4 md:top-4`}
         >
           <HeartIcon className="size-5" />
@@ -45,7 +45,7 @@ export default function ProductGallery({ images, name, isNew, active, onActiveCh
           <>
             <button
               type="button"
-              aria-label="Foto sebelumnya"
+              aria-label="Previous photo"
               onClick={() => go(-1)}
               className={`${roundBtn} absolute left-3 top-1/2 -translate-y-1/2 md:left-4`}
             >
@@ -53,7 +53,7 @@ export default function ProductGallery({ images, name, isNew, active, onActiveCh
             </button>
             <button
               type="button"
-              aria-label="Foto berikutnya"
+              aria-label="Next photo"
               onClick={() => go(1)}
               className={`${roundBtn} absolute right-3 top-1/2 -translate-y-1/2 md:right-4`}
             >
@@ -70,7 +70,7 @@ export default function ProductGallery({ images, name, isNew, active, onActiveCh
               key={images[i]}
               type="button"
               onClick={() => onActiveChange(i)}
-              aria-label={`Lihat foto ${i + 1}`}
+              aria-label={`View photo ${i + 1}`}
               className="aspect-square cursor-pointer overflow-hidden rounded-lg bg-neutral-100 transition hover:opacity-80"
             >
               <img src={images[i]} alt="" loading="lazy" className="h-full w-full object-cover" />

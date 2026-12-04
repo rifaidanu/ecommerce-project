@@ -3,215 +3,215 @@
 const byType = {
   'T-Shirt': {
     details: [
-      ['Bahan', 'Cotton Combed 30s (100% katun)'],
+      ['Material', 'Combed Cotton 30s (100% cotton)'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Sedang, tidak menerawang'],
-      ['Kerah', 'Crew neck dengan rib'],
+      ['Thickness', 'Medium, not see-through'],
+      ['Collar', 'Ribbed crew neck'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [48, 68, 20], M: [50, 70, 21], L: [52, 72, 22], XL: [54, 74, 23] },
     },
     care: [
-      'Cuci dengan air dingin, maksimal 30°C',
-      'Balik pakaian sebelum dicuci agar sablon awet',
-      'Jangan gunakan pemutih',
-      'Setrika suhu sedang, hindari bagian sablon',
+      'Machine wash cold, max 30°C',
+      'Turn inside out before washing to protect the print',
+      'Do not bleach',
+      'Iron on medium heat, avoid the print',
     ],
   },
   Shirt: {
     details: [
-      ['Bahan', 'Katun Oxford'],
+      ['Material', 'Oxford cotton'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Sedang, sedikit bertekstur'],
-      ['Detail', 'Kancing depan, manset berkancing'],
+      ['Thickness', 'Medium, lightly textured'],
+      ['Detail', 'Button front, buttoned cuffs'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [52, 72, 60], M: [54, 74, 61], L: [56, 76, 62], XL: [58, 78, 63] },
     },
     care: [
-      'Cuci dengan air dingin atau hangat, maksimal 40°C',
-      'Gantung segera setelah dicuci agar tidak kusut',
-      'Jangan gunakan pemutih',
-      'Setrika suhu sedang-tinggi',
+      'Wash cold or warm, max 40°C',
+      'Hang right after washing to prevent wrinkles',
+      'Do not bleach',
+      'Iron on medium-high heat',
     ],
   },
   Hoodie: {
     details: [
-      ['Bahan', 'Cotton Fleece 280gsm'],
+      ['Material', 'Cotton Fleece 280gsm'],
       ['Fit', 'Relaxed fit'],
-      ['Ketebalan', 'Tebal, bagian dalam lembut'],
-      ['Detail', 'Tudung dengan tali serut, kantong kanguru'],
+      ['Thickness', 'Thick, soft inside'],
+      ['Detail', 'Drawstring hood, kangaroo pocket'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [54, 66, 60], M: [56, 68, 61], L: [58, 70, 62], XL: [60, 72, 63] },
     },
     care: [
-      'Cuci dengan air dingin, maksimal 30°C',
-      'Balik pakaian sebelum dicuci',
-      'Jangan dikeringkan dengan mesin pengering',
-      'Jangan gunakan pemutih',
+      'Machine wash cold, max 30°C',
+      'Turn inside out before washing',
+      'Do not tumble dry',
+      'Do not bleach',
     ],
   },
   Sweater: {
     details: [
-      ['Bahan', 'Rajut campuran akrilik dan wol'],
+      ['Material', 'Acrylic-wool blend knit'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Sedang-tebal, hangat'],
-      ['Detail', 'Rib di kerah, manset, dan bagian bawah'],
+      ['Thickness', 'Medium-thick, warm'],
+      ['Detail', 'Ribbed collar, cuffs, and hem'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [52, 62, 58], M: [54, 64, 59], L: [56, 66, 60], XL: [58, 68, 61] },
     },
     care: [
-      'Cuci dengan tangan menggunakan air dingin',
-      'Jangan diperas, tekan perlahan untuk membuang air',
-      'Keringkan dengan dibentangkan, jangan digantung',
-      'Jangan disetrika langsung, gunakan uap',
+      'Hand wash in cold water',
+      'Do not wring; press gently to remove water',
+      'Dry flat, do not hang',
+      'Do not iron directly; use steam',
     ],
   },
   'Polo Shirt': {
     details: [
-      ['Bahan', 'Katun Pique (CVC)'],
+      ['Material', 'Cotton pique (CVC)'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Sedang, bertekstur dan adem'],
-      ['Detail', 'Kerah polo dengan 2 kancing, belahan samping'],
+      ['Thickness', 'Medium, textured and breathable'],
+      ['Detail', 'Two-button polo collar, side slits'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [49, 68, 21], M: [51, 70, 22], L: [53, 72, 23], XL: [55, 74, 24] },
     },
     care: [
-      'Cuci dengan air dingin, maksimal 30°C',
-      'Kancingkan kerah saat dicuci agar bentuknya terjaga',
-      'Jangan gunakan pemutih',
-      'Setrika suhu sedang',
+      'Machine wash cold, max 30°C',
+      'Button the collar when washing to keep its shape',
+      'Do not bleach',
+      'Iron on medium heat',
     ],
   },
   'Crop Top': {
     details: [
-      ['Bahan', 'Rib knit (katun-spandex)'],
-      ['Fit', 'Slim fit, panjang di atas pinggang'],
-      ['Ketebalan', 'Tipis-sedang, sangat lentur'],
-      ['Detail', 'Kerah bulat, jahitan rib'],
+      ['Material', 'Rib knit (cotton-spandex)'],
+      ['Fit', 'Slim fit, cropped above the waist'],
+      ['Thickness', 'Light-medium, very stretchy'],
+      ['Detail', 'Round neck, ribbed seams'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [40, 40, 56], M: [42, 41, 57], L: [44, 42, 58], XL: [46, 43, 59] },
     },
     care: [
-      'Cuci dengan tangan atau mesin mode lembut',
-      'Jangan diperas terlalu kuat agar rib tidak melar',
-      'Keringkan di tempat teduh',
-      'Jangan disetrika suhu tinggi',
+      'Hand wash or machine wash on a gentle cycle',
+      'Do not wring hard so the rib keeps its shape',
+      'Dry in the shade',
+      'Do not iron on high heat',
     ],
   },
   Blazer: {
     details: [
-      ['Bahan', 'Polyester-viscose dengan furing'],
+      ['Material', 'Lined polyester-viscose'],
       ['Fit', 'Tailored fit'],
-      ['Ketebalan', 'Sedang, struktur bahu tegas'],
-      ['Detail', 'Kerah notch lapel, 1 kancing, saku depan'],
+      ['Thickness', 'Medium, structured shoulders'],
+      ['Detail', 'Notch lapel, single button, front pockets'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [46, 68, 58], M: [48, 70, 59], L: [50, 72, 60], XL: [52, 74, 61] },
     },
     care: [
-      'Disarankan dry clean',
-      'Gantung dengan hanger berbahu lebar',
-      'Setrika uap dari bagian dalam',
-      'Jangan dicuci dengan mesin',
+      'Dry clean recommended',
+      'Hang on a wide-shoulder hanger',
+      'Steam iron from the inside',
+      'Do not machine wash',
     ],
   },
   Sweatshirt: {
     details: [
-      ['Bahan', 'Cotton Fleece 260gsm'],
+      ['Material', 'Cotton Fleece 260gsm'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Tebal, bagian dalam berbulu halus'],
-      ['Detail', 'Kerah bulat, rib di manset dan bagian bawah'],
+      ['Thickness', 'Thick, brushed fleece inside'],
+      ['Detail', 'Round neck, ribbed cuffs and hem'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [52, 66, 59], M: [54, 68, 60], L: [56, 70, 61], XL: [58, 72, 62] },
     },
     care: [
-      'Cuci dengan air dingin, maksimal 30°C',
-      'Balik pakaian sebelum dicuci',
-      'Jangan dikeringkan dengan mesin pengering',
-      'Jangan gunakan pemutih',
+      'Machine wash cold, max 30°C',
+      'Turn inside out before washing',
+      'Do not tumble dry',
+      'Do not bleach',
     ],
   },
   Jacket: {
     details: [
-      ['Bahan', 'Denim / twill tebal'],
+      ['Material', 'Heavy denim / twill'],
       ['Fit', 'Regular fit'],
-      ['Ketebalan', 'Tebal, kokoh'],
-      ['Detail', 'Kancing atau resleting depan, saku samping'],
+      ['Thickness', 'Thick, sturdy'],
+      ['Detail', 'Button or zip front, side pockets'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [54, 64, 60], M: [56, 66, 61], L: [58, 68, 62], XL: [60, 70, 63] },
     },
     care: [
-      'Cuci terpisah pada pencucian pertama',
-      'Balik jaket dan cuci dengan air dingin',
-      'Jemur di tempat teduh agar warna tidak cepat pudar',
-      'Jangan gunakan pemutih',
+      'Wash separately the first time',
+      'Turn the jacket inside out and wash cold',
+      'Dry in the shade to keep the color from fading',
+      'Do not bleach',
     ],
   },
   Blouse: {
     details: [
-      ['Bahan', 'Rayon twill'],
+      ['Material', 'Rayon twill'],
       ['Fit', 'Loose fit'],
-      ['Ketebalan', 'Tipis, ringan dan jatuh'],
-      ['Detail', 'Kerah V, lengan panjang berkancing'],
+      ['Thickness', 'Thin, light and flowy'],
+      ['Detail', 'V-neck, long buttoned sleeves'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [48, 62, 56], M: [50, 63, 57], L: [52, 64, 58], XL: [54, 65, 59] },
     },
     care: [
-      'Cuci dengan tangan menggunakan air dingin',
-      'Jangan diperas, gantung selagi basah',
-      'Setrika suhu rendah dari bagian dalam',
-      'Jangan gunakan pemutih',
+      'Hand wash in cold water',
+      'Do not wring; hang while wet',
+      'Iron on low heat from the inside',
+      'Do not bleach',
     ],
   },
   Cardigan: {
     details: [
-      ['Bahan', 'Rajut tebal campuran akrilik dan wol'],
+      ['Material', 'Chunky acrylic-wool blend knit'],
       ['Fit', 'Relaxed fit'],
-      ['Ketebalan', 'Tebal, hangat'],
-      ['Detail', 'Kancing depan, kerah V'],
+      ['Thickness', 'Thick, warm'],
+      ['Detail', 'Button front, V-neck'],
     ],
     sizeChart: {
-      columns: ['Lebar Dada', 'Panjang Badan', 'Panjang Lengan'],
+      columns: ['Chest Width', 'Body Length', 'Sleeve Length'],
       rows: { S: [50, 58, 56], M: [52, 60, 57], L: [54, 62, 58], XL: [56, 64, 59] },
     },
     care: [
-      'Cuci dengan tangan menggunakan air dingin',
-      'Jangan diperas, tekan perlahan untuk membuang air',
-      'Keringkan dengan dibentangkan, jangan digantung',
-      'Jangan disetrika langsung, gunakan uap',
+      'Hand wash in cold water',
+      'Do not wring; press gently to remove water',
+      'Dry flat, do not hang',
+      'Do not iron directly; use steam',
     ],
   },
 }
 
 const modelInfo = {
-  Pria: 'Tinggi model 178 cm, memakai ukuran L',
-  Wanita: 'Tinggi model 165 cm, memakai ukuran M',
+  Men: 'Model is 178 cm tall and wears size L',
+  Women: 'Model is 165 cm tall and wears size M',
 }
 
 export const shippingAndReturns = [
-  'Pesanan diproses dalam 1×24 jam pada hari kerja',
-  'Estimasi pengiriman 2–5 hari kerja, tergantung lokasi',
-  'Gratis ongkir untuk belanja minimal Rp. 200.000',
-  'Tukar ukuran gratis dalam 7 hari setelah barang diterima',
-  'Retur hanya untuk produk cacat atau salah kirim, label masih terpasang',
+  'Orders are processed within 24 hours on business days',
+  'Estimated delivery in 2–5 business days, depending on location',
+  'Free shipping on orders of Rp. 200.000 or more',
+  'Free size exchange within 7 days of delivery',
+  'Returns accepted only for defective or wrong items, with tags still attached',
 ]
 
 export const getProductInfo = (product) => {
@@ -222,19 +222,19 @@ export const getProductInfo = (product) => {
   }
 }
 
-// Panduan ukuran lengkap (cm) untuk drawer "Panduan Ukuran".
+// Panduan ukuran lengkap (cm) untuk drawer "Size Guide".
 // Lebar Dada, Panjang Baju, dan Panjang Lengan diambil dari sizeChart di atas;
 // ukuran lain diturunkan dari lebar dada (data dummy).
 export const sizeGuideLabels = [
-  'Lingkar Dada',
-  'Lebar Dada',
-  'Panjang Baju',
-  'Lebar Bahu',
-  'Panjang Lengan',
-  'Lingkar Lengan',
-  'Lebar Pergelangan',
-  'Lingkar Pinggang',
-  'Lingkar Pinggul',
+  'Chest Circumference',
+  'Chest Width',
+  'Body Length',
+  'Shoulder Width',
+  'Sleeve Length',
+  'Arm Circumference',
+  'Cuff Width',
+  'Waist Circumference',
+  'Hip Circumference',
 ]
 
 export const getSizeGuide = (product) => {
@@ -247,15 +247,15 @@ export const getSizeGuide = (product) => {
     return {
       size,
       values: {
-        'Lingkar Dada': chest * 2,
-        'Lebar Dada': chest,
-        'Panjang Baju': length,
-        'Lebar Bahu': Math.round(chest * 0.86),
-        'Panjang Lengan': sleeve,
-        'Lingkar Lengan': Math.round(chest * 0.7),
-        'Lebar Pergelangan': Math.round(chest * (isShortSleeve ? 0.36 : 0.2)),
-        'Lingkar Pinggang': chest * 2 - 4,
-        'Lingkar Pinggul': chest * 2 + 2,
+        'Chest Circumference': chest * 2,
+        'Chest Width': chest,
+        'Body Length': length,
+        'Shoulder Width': Math.round(chest * 0.86),
+        'Sleeve Length': sleeve,
+        'Arm Circumference': Math.round(chest * 0.7),
+        'Cuff Width': Math.round(chest * (isShortSleeve ? 0.36 : 0.2)),
+        'Waist Circumference': chest * 2 - 4,
+        'Hip Circumference': chest * 2 + 2,
       },
     }
   })
@@ -265,9 +265,9 @@ export const getSizeGuide = (product) => {
 
 // --- Rekomendasi ukuran (logika dummy) ---
 export const fitOptions = [
-  { value: 'slim', label: 'Pas Badan', ease: 4 },
+  { value: 'slim', label: 'Slim', ease: 4 },
   { value: 'regular', label: 'Regular', ease: 8 },
-  { value: 'loose', label: 'Longgar', ease: 14 },
+  { value: 'loose', label: 'Loose', ease: 14 },
 ]
 
 // Kembalikan { size, estimated, tooSmall } atau null kalau data tidak cukup.
@@ -286,7 +286,7 @@ export const recommendSize = (product, { height, weight, chest, waist, fit }) =>
 
   const match = rows.find(
     ({ values }) =>
-      values['Lingkar Dada'] >= bodyChest + ease && values['Lingkar Pinggang'] >= bodyWaist + ease,
+      values['Chest Circumference'] >= bodyChest + ease && values['Waist Circumference'] >= bodyWaist + ease,
   )
 
   return {

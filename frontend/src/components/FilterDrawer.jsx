@@ -55,7 +55,7 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
             disabled={resultCount === 0}
             className="h-12 flex-1 cursor-pointer bg-navy px-5 text-sm font-semibold text-white transition hover:bg-navy/90 disabled:cursor-not-allowed disabled:bg-navy/40"
           >
-            {resultCount === 0 ? 'Tidak ada produk' : `Tampilkan ${resultCount} Produk`}
+            {resultCount === 0 ? 'No products' : `Show ${resultCount} Products`}
           </button>
         </div>
       }
@@ -81,7 +81,7 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
         </Group>
       )}
 
-      <Group title="Ukuran">
+      <Group title="Size">
         <div className="flex flex-wrap gap-2">
           {SIZES.map((size) => {
             const active = draft.sizes.includes(size)
@@ -101,7 +101,7 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
       </Group>
 
       {colors.length > 0 && (
-        <Group title="Warna">
+        <Group title="Color">
           <div className="flex flex-wrap gap-3">
             {colors.map((color) => {
               const active = draft.colors.includes(color)
@@ -127,11 +127,11 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
         </Group>
       )}
 
-      <Group title="Harga">
+      <Group title="Price">
         <div className="flex items-center gap-2">
           {[
             ['priceMin', 'Minimum'],
-            ['priceMax', 'Maksimum'],
+            ['priceMax', 'Maximum'],
           ].map(([key, label], i) => (
             <div key={key} className="contents">
               {i === 1 && <span className="text-navy/50">–</span>}
@@ -143,7 +143,7 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
                   min="0"
                   step="1000"
                   placeholder={label}
-                  aria-label={`Harga ${label.toLowerCase()}`}
+                  aria-label={`${label} price`}
                   value={draft[key]}
                   onChange={(e) => set({ [key]: e.target.value })}
                   className="w-full bg-transparent px-2 py-2 text-sm text-navy focus:outline-none"
@@ -191,12 +191,12 @@ export default function FilterDrawer({ open, onClose, products, draft, onDraftCh
         </div>
       </Group>
 
-      <Group title="Lainnya">
+      <Group title="Other">
         <div className="space-y-3">
           {[
-            ['onSale', 'Sedang diskon'],
-            ['isNew', 'Produk baru'],
-            ['inStock', 'Stok tersedia'],
+            ['onSale', 'On sale'],
+            ['isNew', 'New arrivals'],
+            ['inStock', 'In stock'],
           ].map(([key, label]) => (
             <label key={key} className="flex cursor-pointer items-center gap-3 text-sm text-navy">
               <input

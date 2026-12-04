@@ -6,10 +6,10 @@ export default function SizeGuideDrawer({ open, onClose, product }) {
   const { modelInfo } = getProductInfo(product)
 
   return (
-    <Drawer open={open} onClose={onClose} title="Panduan Ukuran" subtitle={product.name}>
+    <Drawer open={open} onClose={onClose} title="Size Guide" subtitle={product.name}>
       <div className="overflow-x-auto">
         <table className="w-full min-w-96 border-collapse text-sm">
-          <caption className="mb-3 text-left text-xs text-navy/60">Semua ukuran dalam cm</caption>
+          <caption className="mb-3 text-left text-xs text-navy/60">All measurements in cm</caption>
           <thead>
             <tr className="bg-navy text-white">
               <th scope="col" className="px-4 py-3 text-left font-semibold">
@@ -40,7 +40,7 @@ export default function SizeGuideDrawer({ open, onClose, product }) {
       </div>
 
       {modelInfo && <p className="mt-4 text-xs text-navy/70">{modelInfo}</p>}
-      <p className="mt-2 text-xs text-navy/60">Ukuran dapat berbeda 1–2 cm karena proses produksi.</p>
+      <p className="mt-2 text-xs text-navy/60">Measurements may vary by 1–2 cm due to the production process.</p>
     </Drawer>
   )
 }

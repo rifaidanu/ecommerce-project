@@ -2,8 +2,8 @@ import { productColors } from './productFilters.js'
 
 // Kata tambahan supaya pencarian bahasa Indonesia/Inggris sama-sama ketemu
 const genderWords = {
-  Pria: 'pria men man cowok laki',
-  Wanita: 'wanita women woman cewek perempuan',
+  Men: 'pria men man cowok laki',
+  Women: 'wanita women woman cewek perempuan',
 }
 const typeWords = {
   'T-Shirt': 'kaos tshirt tee',
@@ -17,6 +17,32 @@ const typeWords = {
   'Crop Top': 'croptop crop atasan',
   Cardigan: 'cardigan kardigan rajut knitwear',
   Blazer: 'blazer jas',
+}
+
+// Nama warna dalam bahasa Indonesia, supaya "kaos hitam" tetap ketemu
+const colorWords = {
+  White: 'putih',
+  Black: 'hitam',
+  Grey: 'abu abuabu gray',
+  'Light Blue': 'biru muda',
+  'Denim Blue': 'biru denim',
+  Maroon: 'merah marun',
+  Cream: 'krem',
+  Orange: 'oranye jingga',
+  Yellow: 'kuning',
+  Mustard: 'kuning mustard',
+  Brown: 'cokelat coklat',
+  Green: 'hijau',
+  Navy: 'biru dongker',
+  Lilac: 'ungu lilac',
+  Purple: 'ungu',
+  Red: 'merah',
+  'Brick Red': 'merah bata',
+  'Army Green': 'hijau army',
+  Terracotta: 'terakota',
+  Teal: 'hijau tosca',
+  'Dark Green': 'hijau tua',
+  Pink: 'merah muda',
 }
 
 // "T-Shirt" -> "tshirt", huruf kecil, tanpa aksen/tanda baca
@@ -44,7 +70,7 @@ export const searchProducts = (products, query) => {
       const allWords = [
         ...nameWords,
         ...toWords(genderWords[p.category] ?? p.category),
-        ...toWords(productColors(p).join(' ')),
+        ...toWords(productColors(p).map((c) => `${c} ${colorWords[c] ?? ''}`).join(' ')),
       ]
       const matches = (words, q) => words.some((w) => w.startsWith(q))
       if (!queryWords.every((q) => matches(allWords, q))) return null

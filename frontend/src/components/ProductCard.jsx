@@ -7,7 +7,22 @@ const formatRupiah = (n) => 'Rp. ' + n.toLocaleString('id-ID')
 const arrowBtn =
   'absolute top-1/2 -translate-y-1/2 p-2 text-neutral-900 opacity-0 transition group-hover:opacity-100 hover:scale-110'
 
-export default function ProductCard({ id, name, category, price, originalPrice, rating, reviews, sold, images, isNew, onOpen }) {
+// wishlisted / onToggleWishlist (opsional): tombol hati jadi bisa dipakai & terisi saat tersimpan
+export default function ProductCard({
+  id,
+  name,
+  category,
+  price,
+  originalPrice,
+  rating,
+  reviews,
+  sold,
+  images,
+  isNew,
+  onOpen,
+  wishlisted = false,
+  onToggleWishlist,
+}) {
   const [index, setIndex] = useState(0)
   const go = (e, step) => {
     e.stopPropagation()
@@ -41,19 +56,24 @@ export default function ProductCard({ id, name, category, price, originalPrice, 
           </span>
         )}
         <button
-          aria-label={`Tambah ${name} ke wishlist`}
-          onClick={(e) => e.stopPropagation()}
-          className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/90 text-navy transition hover:scale-110"
+          type="button"
+          aria-label={wishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+          aria-pressed={onToggleWishlist ? wishlisted : undefined}
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleWishlist?.()
+          }}
+          className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-full bg-white/90 text-navy transition hover:scale-110"
         >
-          <HeartIcon className="size-4" />
+          <HeartIcon className="size-4" fill={wishlisted ? 'currentColor' : 'none'} />
         </button>
 
         {images.length > 1 && (
           <>
-            <button aria-label="Foto sebelumnya" onClick={(e) => go(e, -1)} className={`${arrowBtn} left-1`}>
+            <button aria-label="Previous photo" onClick={(e) => go(e, -1)} className={`${arrowBtn} left-1`}>
               <ChevronLeftIcon className="size-6" />
             </button>
-            <button aria-label="Foto berikutnya" onClick={(e) => go(e, 1)} className={`${arrowBtn} right-1`}>
+            <button aria-label="Next photo" onClick={(e) => go(e, 1)} className={`${arrowBtn} right-1`}>
               <ChevronRightIcon className="size-6" />
             </button>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 opacity-0 transition group-hover:opacity-100">
@@ -90,7 +110,7 @@ export default function ProductCard({ id, name, category, price, originalPrice, 
             {sold != null && (
               <>
                 <span className="mx-0.5 text-navy/30">|</span>
-                <span className="text-navy/60">{formatCount(sold)} terjual</span>
+                <span className="text-navy/60">{formatCount(sold)} sold</span>
               </>
             )}
           </p>
