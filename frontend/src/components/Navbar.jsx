@@ -3,7 +3,22 @@ import { CartIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from './icons.jsx
 const iconBtn =
   'cursor-pointer text-white/90 transition hover:text-white hover:scale-110'
 
-export default function Navbar({ activePage = 'home', onNavigate }) {
+// `children` (opsional) = baris tambahan di bawah navbar yang ikut menempel.
+// Kalau ada, latar navbar jadi navy solid supaya isinya tetap terbaca saat di-scroll.
+export default function Navbar({ activePage = 'home', onNavigate, children }) {
+  // Isi awal kotak pencarian = kata kunci di URL (kalau sedang di halaman pencarian)
+  const currentQuery =
+    window.location.pathname === '/search' ? (new URLSearchParams(window.location.search).get('q') ?? '') : ''
+
+  const handleSearch = (event) => {
+    event.preventDefault()
+    const query = new FormData(event.currentTarget).get('q').toString().trim()
+    if (!query) return
+    const path = `/search?q=${encodeURIComponent(query)}`
+    if (onNavigate) onNavigate(path)
+    else window.location.assign(path)
+  }
+
   const handleNavClick = (event, path) => {
     if (!onNavigate) return
     event.preventDefault()
@@ -11,34 +26,54 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-linear-to-b from-black/30 via-black/10 via-60% to-transparent pb-6">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 ${
+        children ? 'bg-navy shadow-md' : 'bg-linear-to-b from-black/30 via-black/10 via-60% to-transparent pb-6'
+      }`}
+    >
       <div className="page-container flex items-center justify-between gap-6 py-4">
         <nav className="flex items-center gap-6 font-serif text-lg tracking-wide text-white">
-          <a
-            href="/"
-            onClick={(e) => handleNavClick(e, '/')}
-            className="transition hover:text-white/70"
-          >
-            MAN
-          </a>
-          <a
-            href="/"
-            onClick={(e) => handleNavClick(e, '/')}
-            className="transition hover:text-white/70"
-          >
-            WOMAN
-          </a>
+          {[
+            ['men', 'MAN'],
+            ['women', 'WOMAN'],
+          ].map(([slug, label]) => {
+            const active = activePage === slug
+            return (
+              <a
+                key={slug}
+                href={`/${slug}`}
+                onClick={(e) => handleNavClick(e, `/${slug}`)}
+                aria-current={active ? 'page' : undefined}
+                className={`border-b-2 pb-0.5 transition hover:text-white/70 ${
+                  active ? 'border-white' : 'border-transparent'
+                }`}
+              >
+                {label}
+              </a>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-4">
-          <label className="hidden w-60 items-center rounded-sm bg-neutral-100 px-3 py-2 sm:flex">
+          <form
+            role="search"
+            action="/search"
+            onSubmit={handleSearch}
+            className="hidden w-60 items-center rounded-sm bg-neutral-100 px-3 py-2 sm:flex"
+          >
             <input
-              type="text"
+              key={currentQuery}
+              type="search"
+              name="q"
+              defaultValue={currentQuery}
               placeholder="Search"
-              className="w-full bg-transparent text-sm text-neutral-700 placeholder:text-neutral-500 focus:outline-none"
+              aria-label="Cari produk"
+              className="w-full bg-transparent text-sm text-neutral-700 placeholder:text-neutral-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
-            <SearchIcon className="size-4 text-neutral-500" />
-          </label>
+            <button type="submit" aria-label="Cari" className="cursor-pointer">
+              <SearchIcon className="size-4 text-neutral-500" />
+            </button>
+          </form>
 
           <button
             type="button"
@@ -60,6 +95,12 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
           </button>
         </div>
       </div>
+
+      {children && (
+        <div className="border-t border-white/15">
+          <div className="page-container py-2.5">{children}</div>
+        </div>
+      )}
     </header>
   )
 }

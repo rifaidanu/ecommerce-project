@@ -111,3 +111,19 @@ export const HangerIcon = (p) => (
     <path d="M12 9 3.2 15.2a1.3 1.3 0 0 0 .8 2.3h16a1.3 1.3 0 0 0 .8-2.3L12 9Z" />
   </svg>
 )
+
+export const SortIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M7 4v16M3.5 7.5 7 4l3.5 3.5" />
+    <path d="M17 20V4M13.5 16.5 17 20l3.5-3.5" />
+  </svg>
+)
+
+export const FilterIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+    <circle cx="15" cy="6" r="2" />
+    <circle cx="9" cy="12" r="2" />
+    <circle cx="17" cy="18" r="2" />
+  </svg>
+)

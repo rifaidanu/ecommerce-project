@@ -12,8 +12,7 @@ import SizeGuideDrawer from '../components/SizeGuideDrawer.jsx'
 import SizeRecommendationDrawer from '../components/SizeRecommendationDrawer.jsx'
 import { CartIcon, HangerIcon, RulerIcon } from '../components/icons.jsx'
 import { colorHex, getProductById } from '../data/products.js'
-
-const genderLabel = { Pria: 'Men', Wanita: 'Women' }
+import { categorySlug, getCategoryBySlug, getGenderByValue } from '../data/categories.js'
 
 const textLink =
   'flex cursor-pointer items-center gap-1.5 text-xs text-navy/70 underline-offset-2 transition hover:text-navy hover:underline'
@@ -40,6 +39,7 @@ function ProductDetail({ product, onNavigate }) {
   // gallery: [{ src, color }] — color null untuk foto yang tidak mewakili satu warna
   const gallery = product.gallery ?? product.images.map((src) => ({ src, color: null }))
   const colors = [...new Set(gallery.map((g) => g.color).filter(Boolean))]
+  const gender = getGenderByValue(product.category)
 
   const [activeImage, setActiveImage] = useState(0)
   const [selectedColor, setSelectedColor] = useState(gallery[0]?.color ?? colors[0])
@@ -79,8 +79,11 @@ function ProductDetail({ product, onNavigate }) {
       <Breadcrumb
         onNavigate={onNavigate}
         items={[
-          { label: genderLabel[product.category] ?? product.category },
-          { label: product.type },
+          { label: gender?.label ?? product.category, path: gender && `/${gender.slug}` },
+          {
+            label: product.type,
+            path: gender && getCategoryBySlug(categorySlug(product.type)) && `/${gender.slug}/${categorySlug(product.type)}`,
+          },
           { label: product.name },
         ]}
       />

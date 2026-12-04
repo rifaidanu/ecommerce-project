@@ -1,8 +1,17 @@
 import { useEffect, useId, useRef } from 'react'
 
-// Sidebar dari kanan: setengah layar di laptop, penuh di tablet & HP.
+// Sidebar dari kanan. Default: setengah layar di laptop, penuh di tablet & HP
+// (atur lewat `widthClass`). `footer` (opsional) menempel di bagian bawah.
 // Tutup lewat tombol ×, klik latar gelap, atau tombol Esc.
-export default function Drawer({ open, onClose, title, subtitle, children }) {
+export default function Drawer({
+  open,
+  onClose,
+  title,
+  subtitle,
+  footer,
+  widthClass = 'lg:w-1/2',
+  children,
+}) {
   const closeRef = useRef(null)
   const titleId = useId()
 
@@ -31,7 +40,7 @@ export default function Drawer({ open, onClose, title, subtitle, children }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`absolute inset-y-0 right-0 flex w-full flex-col bg-cream shadow-2xl transition-transform duration-300 ease-in-out lg:w-1/2 ${
+        className={`absolute inset-y-0 right-0 flex w-full flex-col bg-cream shadow-2xl transition-transform duration-300 ease-in-out ${widthClass} ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -54,6 +63,8 @@ export default function Drawer({ open, onClose, title, subtitle, children }) {
         </header>
 
         <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8">{children}</div>
+
+        {footer && <footer className="border-t border-navy/15 px-6 py-4 md:px-8">{footer}</footer>}
       </aside>
     </div>
   )
