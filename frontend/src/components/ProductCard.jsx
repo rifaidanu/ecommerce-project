@@ -1,21 +1,27 @@
 import { useState } from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, HeartIcon, StarIcon } from './icons.jsx'
+import { formatCount } from '../utils/format.js'
 
 const formatRupiah = (n) => 'Rp. ' + n.toLocaleString('id-ID')
-
-// 500 -> "500", 1200 -> "1,2rb", 2000 -> "2rb"
-const formatSold = (n) =>
-  n < 1000 ? String(n) : (Math.floor(n / 100) / 10).toLocaleString('id-ID') + 'rb'
 
 const arrowBtn =
   'absolute top-1/2 -translate-y-1/2 p-2 text-neutral-900 opacity-0 transition group-hover:opacity-100 hover:scale-110'
 
-export default function ProductCard({ name, category, price, originalPrice, rating, reviews, sold, images, isNew }) {
+export default function ProductCard({ id, name, category, price, originalPrice, rating, reviews, sold, images, isNew, onOpen }) {
   const [index, setIndex] = useState(0)
-  const go = (step) => setIndex((i) => (i + step + images.length) % images.length)
+  const go = (e, step) => {
+    e.stopPropagation()
+    setIndex((i) => (i + step + images.length) % images.length)
+  }
+  const href = `/product/${id}`
+  const handleOpen = (e) => {
+    if (!onOpen) return
+    e.preventDefault()
+    onOpen()
+  }
 
   return (
-    <article className="group">
+    <article className={`group ${onOpen ? 'cursor-pointer' : ''}`} onClick={handleOpen}>
       <div className="relative aspect-3/4 overflow-hidden bg-neutral-100">
         {images.map((src, i) => (
           <img
@@ -36,6 +42,7 @@ export default function ProductCard({ name, category, price, originalPrice, rati
         )}
         <button
           aria-label={`Tambah ${name} ke wishlist`}
+          onClick={(e) => e.stopPropagation()}
           className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/90 text-navy transition hover:scale-110"
         >
           <HeartIcon className="size-4" />
@@ -43,10 +50,10 @@ export default function ProductCard({ name, category, price, originalPrice, rati
 
         {images.length > 1 && (
           <>
-            <button aria-label="Foto sebelumnya" onClick={() => go(-1)} className={`${arrowBtn} left-1`}>
+            <button aria-label="Foto sebelumnya" onClick={(e) => go(e, -1)} className={`${arrowBtn} left-1`}>
               <ChevronLeftIcon className="size-6" />
             </button>
-            <button aria-label="Foto berikutnya" onClick={() => go(1)} className={`${arrowBtn} right-1`}>
+            <button aria-label="Foto berikutnya" onClick={(e) => go(e, 1)} className={`${arrowBtn} right-1`}>
               <ChevronRightIcon className="size-6" />
             </button>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 opacity-0 transition group-hover:opacity-100">
@@ -63,7 +70,18 @@ export default function ProductCard({ name, category, price, originalPrice, rati
 
       <div className="px-3 pb-2 pt-4 md:px-4">
         <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-navy/60">{category}</p>
-        <h3 className="mt-1 text-sm font-semibold md:text-base">{name}</h3>
+        <h3 className="mt-1 text-sm font-semibold md:text-base">
+          <a
+            href={href}
+            onClick={(e) => {
+              e.stopPropagation()
+              handleOpen(e)
+            }}
+            className="hover:underline"
+          >
+            {name}
+          </a>
+        </h3>
         {rating != null && (
           <p className="mt-1 flex items-center gap-1 text-[11px] md:text-xs">
             <StarIcon className="size-3 text-amber-400" aria-hidden="true" />
@@ -72,7 +90,7 @@ export default function ProductCard({ name, category, price, originalPrice, rati
             {sold != null && (
               <>
                 <span className="mx-0.5 text-navy/30">|</span>
-                <span className="text-navy/60">{formatSold(sold)} terjual</span>
+                <span className="text-navy/60">{formatCount(sold)} terjual</span>
               </>
             )}
           </p>

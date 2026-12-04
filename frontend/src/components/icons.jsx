@@ -86,3 +86,50 @@ export const StarIcon = (p) => (
     <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z" />
   </svg>
 )
+
+export const HomeIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3.5 10.5 12 3.5l8.5 7" />
+    <path d="M5.5 9v11h13V9" />
+    <path d="M10 20v-5.5h4V20" />
+  </svg>
+)
+
+export const TruckIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 6.5h11v10h-11z" />
+    <path d="M13.5 9.5h4l3 3.5v3.5h-7" />
+    <circle cx="6.5" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+)
+
+export const RulerIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 15.5 15.5 2.5l6 6-13 13-6-6Z" />
+    <path d="m6.5 11.5 2 2M9.5 8.5l1.5 1.5M12.5 5.5l2 2M8 10l1 1M11 7l1 1" />
+  </svg>
+)
+
+export const HangerIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M12 7.5a2.2 2.2 0 1 1 2.2-2.2c0 1-.7 1.6-1.4 2-.5.3-.8.8-.8 1.3v.4" />
+    <path d="M12 9 3.2 15.2a1.3 1.3 0 0 0 .8 2.3h16a1.3 1.3 0 0 0 .8-2.3L12 9Z" />
+  </svg>
+)
+
+export const SortIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M7 4v16M3.5 7.5 7 4l3.5 3.5" />
+    <path d="M17 20V4M13.5 16.5 17 20l3.5-3.5" />
+  </svg>
+)
+
+export const FilterIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+    <circle cx="15" cy="6" r="2" />
+    <circle cx="9" cy="12" r="2" />
+    <circle cx="17" cy="18" r="2" />
+  </svg>
+)
