@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import WishlistItemCard from '../components/WishlistItemCard.jsx'
 import YouMightAlsoLike from '../components/YouMightAlsoLike.jsx'
-import { ChevronDownIcon } from '../components/icons.jsx'
+import { ChevronDownIcon, HeartIcon } from '../components/icons.jsx'
+import { formatRupiah } from '../utils/format.js'
 
 const initialWishlistItems = [
   {
@@ -59,6 +60,19 @@ export default function WishlistPage({ onNavigate }) {
   }
 
   const wishlistIds = useMemo(() => items.map((item) => item.id), [items])
+
+  const promoSummary = useMemo(() => {
+    const onSaleItems = items.filter((item) => item.originalPrice > item.price)
+    const totalSavings = onSaleItems.reduce(
+      (sum, item) => sum + (item.originalPrice - item.price),
+      0
+    )
+    return {
+      totalCount: items.length,
+      onSaleCount: onSaleItems.length,
+      totalSavings,
+    }
+  }, [items])
 
   return (
     <div className="min-h-screen bg-cream">
@@ -118,25 +132,58 @@ export default function WishlistPage({ onNavigate }) {
           </section>
 
           <aside className="lg:col-span-4">
-            <div className="flex h-full min-h-80 flex-col justify-end rounded-2xl bg-linear-to-b from-[#d8ddeb] to-[#eef1f8] p-7 md:p-8">
-              <h2 className="font-serif text-3xl leading-[1.08] text-navy md:text-4xl">
-                Dont miss
-                <br />
-                out!!
-              </h2>
-              <p className="mt-2.5 text-sm leading-snug text-navy/75 md:text-base">
-                Your favorite
-                <br />
-                items are waiting
-              </p>
+            <div className="flex h-full min-h-80 flex-col justify-between rounded-2xl bg-linear-to-b from-[#d8ddeb] to-[#eef1f8] p-7 md:p-8">
+              <div className="flex items-start justify-between gap-3">
+                {sortedItems.length > 0 ? (
+                  <div className="flex -space-x-3">
+                    {sortedItems.slice(0, 3).map((item) => (
+                      <img
+                        key={item.id}
+                        src={item.image}
+                        alt={item.name}
+                        className="size-12 rounded-xl bg-navy object-cover ring-2 ring-white shadow-xs"
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid size-12 place-items-center rounded-xl bg-white/85 text-navy shadow-xs">
+                    <HeartIcon className="size-5" />
+                  </div>
+                )}
 
-              <button
-                type="button"
-                onClick={() => onNavigate?.('/')}
-                className="mt-6 w-full cursor-pointer rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy/90"
-              >
-                Lanjut Belanja
-              </button>
+                {promoSummary.onSaleCount > 0 ? (
+                  <span className="rounded-full bg-navy px-3 py-1 text-[11px] font-bold tracking-wide text-white">
+                    {promoSummary.onSaleCount} item diskon
+                  </span>
+                ) : promoSummary.totalCount > 0 ? (
+                  <span className="rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold text-navy">
+                    {promoSummary.totalCount} item tersimpan
+                  </span>
+                ) : null}
+              </div>
+
+              <div className="mt-8">
+                <h2 className="font-serif text-3xl leading-[1.08] text-navy md:text-4xl">
+                  Don&apos;t miss
+                  <br />
+                  out!
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-navy/75 md:text-base">
+                  {promoSummary.totalSavings > 0
+                    ? `Item favoritmu sedang promo dengan total hemat ${formatRupiah(promoSummary.totalSavings)}. Amankan sebelum stok habis.`
+                    : promoSummary.totalCount > 0
+                      ? 'Your favorite items are waiting. Amankan pilihanmu sebelum stok habis.'
+                      : 'Temukan koleksi favoritmu dan simpan untuk dilihat lagi nanti.'}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('/')}
+                  className="mt-6 w-full cursor-pointer rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy/90"
+                >
+                  Lanjut Belanja
+                </button>
+              </div>
             </div>
           </aside>
         </div>
