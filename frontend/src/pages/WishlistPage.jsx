@@ -21,6 +21,7 @@ const featuredDiscount =
       )
     : 0;
 
+
 const initialWishlistItems = [
   {
     id: 1,
@@ -77,6 +78,19 @@ export default function WishlistPage({ onNavigate }) {
   };
 
   const wishlistIds = useMemo(() => items.map((item) => item.id), [items]);
+
+  const promoSummary = useMemo(() => {
+    const onSaleItems = items.filter((item) => item.originalPrice > item.price)
+    const totalSavings = onSaleItems.reduce(
+      (sum, item) => sum + (item.originalPrice - item.price),
+      0
+    )
+    return {
+      totalCount: items.length,
+      onSaleCount: onSaleItems.length,
+      totalSavings,
+    }
+  }, [items])
 
   return (
     <div className="min-h-screen bg-cream">
@@ -183,8 +197,7 @@ export default function WishlistPage({ onNavigate }) {
                 <button
                   type="button"
                   onClick={() => onNavigate?.("/")}
-                  className="mt-6 w-full cursor-pointer bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:bg-cream"
-                >
+                  className="mt-6 w-full cursor-pointer bg-white px-6 py-3 text-sm font-semibold text-navy transition hover:bg-cream">
                   Continue Shopping
                 </button>
               </div>
