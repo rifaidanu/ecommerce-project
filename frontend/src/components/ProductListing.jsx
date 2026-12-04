@@ -14,6 +14,7 @@ const toolbarBtn =
 // products: daftar dasar · breadcrumb: item Breadcrumb · emptyMessage: teks saat daftar dasar kosong
 // intro: konten opsional di antara breadcrumb dan daftar (misal deretan kategori)
 // hideGenderFilter: sembunyikan filter Gender (halaman Men/Women)
+// resetKey: kalau berubah, urutan & filter dikembalikan ke awal (misal pindah kategori)
 export default function ProductListing({
   products: baseProducts,
   breadcrumb,
@@ -21,6 +22,7 @@ export default function ProductListing({
   emptyMessage,
   activePage,
   hideGenderFilter = false,
+  resetKey,
   onNavigate,
 }) {
 
@@ -29,6 +31,15 @@ export default function ProductListing({
   // Filter yang sedang diatur di sidebar, baru dipakai saat "Tampilkan" ditekan
   const [draft, setDraft] = useState(emptyFilters)
   const [filterOpen, setFilterOpen] = useState(false)
+
+  // Reset urutan & filter saat resetKey berubah (pola "sesuaikan state saat prop berubah")
+  const [prevResetKey, setPrevResetKey] = useState(resetKey)
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey)
+    setSortBy('relevan')
+    setFilters(emptyFilters)
+    setDraft(emptyFilters)
+  }
 
   const results = useMemo(
     () => sortProducts(applyFilters(baseProducts, filters), sortBy),

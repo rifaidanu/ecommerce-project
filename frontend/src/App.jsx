@@ -48,7 +48,8 @@ export default function App() {
   if (genderMatch) {
     return (
       <GenderPage
-        key={pathname}
+        // key per gender (bukan per URL) supaya deretan kategori tetap hidup & bisa beranimasi
+        key={genderMatch[1]}
         gender={getGenderBySlug(genderMatch[1])}
         categorySlug={genderMatch[2]}
         onNavigate={navigate}

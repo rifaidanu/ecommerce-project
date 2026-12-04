@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import ProductListing from '../components/ProductListing.jsx'
+import CategoryTabs from '../components/CategoryTabs.jsx'
 import { categories, categorySlug, getCategoryBySlug, getCategoryProducts } from '../data/categories.js'
 import { products } from '../data/products.js'
 
@@ -16,62 +17,28 @@ export default function GenderPage({ gender, categorySlug: activeSlug, onNavigat
   const availableCategories = categories.filter((c) => getCategoryProducts(c, genderProducts).length > 0)
 
   const basePath = `/${gender.slug}`
-  const go = (event, path) => {
-    if (!onNavigate) return
-    event.preventDefault()
-    onNavigate(path)
-  }
-
-  // Tanpa kotak: yang aktif tebal + garis bawah, yang lain tipis
-  const pill = (active) =>
-    `block shrink-0 whitespace-nowrap border-b-2 pb-1 text-[11px] transition md:text-xs ${
-      active ? 'border-navy font-semibold text-navy' : 'border-transparent font-light text-navy/70 hover:text-navy'
-    }`
-
-  const categoryNav = (
-    <nav aria-label={`Kategori ${gender.label}`} className="-mx-6 mt-4 overflow-x-auto px-6 md:mx-0 md:px-0">
-      <ul className="flex gap-5 pb-1 md:flex-wrap md:gap-x-6 md:gap-y-2">
-        <li>
-          <a
-            href={basePath}
-            onClick={(e) => go(e, basePath)}
-            aria-current={!category ? 'page' : undefined}
-            className={pill(!category)}
-          >
-            Semua
-          </a>
-        </li>
-        {availableCategories.map((c) => {
-          const path = `${basePath}/${categorySlug(c.name)}`
-          const active = category?.name === c.name
-          return (
-            <li key={c.name}>
-              <a
-                href={path}
-                onClick={(e) => go(e, path)}
-                aria-current={active ? 'page' : undefined}
-                className={pill(active)}
-              >
-                {c.name}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-    </nav>
-  )
+  const tabs = [
+    { key: 'all', label: 'Semua', path: basePath, active: !category },
+    ...availableCategories.map((c) => ({
+      key: c.name,
+      label: c.name,
+      path: `${basePath}/${categorySlug(c.name)}`,
+      active: category?.name === c.name,
+    })),
+  ]
 
   return (
     <ProductListing
       activePage={gender.slug}
       products={listed}
       hideGenderFilter
+      resetKey={activeSlug ?? 'all'}
       breadcrumb={
         category
           ? [{ label: gender.label, path: basePath }, { label: category.name }]
           : [{ label: gender.label }]
       }
-      intro={categoryNav}
+      intro={<CategoryTabs items={tabs} label={`Kategori ${gender.label}`} onNavigate={onNavigate} />}
       emptyMessage={
         category
           ? `Belum ada produk ${category.name} untuk ${gender.label}.`
